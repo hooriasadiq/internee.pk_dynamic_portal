@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dynamic Frontend Portal</title>
+    <style>
+        /* CSS GLOBAL CONFIGURATION & DESIGN TOKENS */
+        :root {
+            --primary: #10b981; /* Internee.pk theme Green */
+            --primary-dark: #059669;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --error: #ef4444;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 1. NAVIGATION MENU (RESPONSIVE) */
+        .navbar {
+            background-color: var(--dark-bg);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Mobile Menu Toggle button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* 2. HERO SECTION WITH FADE-IN ANIMATION */
+        .hero {
+            padding: 100px 5% 60px 5%;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* 3. DYNAMIC SLIDER COMPONENT */
+        .slider-container {
+            max-width: 900px;
+            margin: 0 auto 80px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+            background: var(--card-bg);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 60px 10%;
+            text-align: center;
+            background: var(--card-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-tag {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            color: var(--dark-bg);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffffff;
+            border: 1px solid var(--border);
+            color: var(--dark-bg);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .slider-btn.prev { left: 20px; }
+        .slider-btn.next { right: 20px; }
+
+        /* 4. DYNAMIC INTERACTIVE COMPONENT LAYER (React-Style Tabs) */
+        .component-section {
+            max-width: 900px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tab-headers {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .component-display-box {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            min-height: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        /* Grid View Helper inside Tab Component */
+        .dynamic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* 5. CONTACT FORM & VALIDATION LAYER */
+        .contact-section {
+            max-width: 600px;
+            margin: 0 auto 100px auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            background: var(--light-bg);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        .error-txt {
+            color: var(--error);
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        .form-group.invalid input, .form-group.invalid textarea {
+            border-color: var(--error);
+            background: #fef2f2;
+        }
+
+        .form-group.invalid .error-txt {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* RESPONSIVE DESIGN MEDIA QUERIES */
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+            
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--dark-bg);
+                flex-direction: column;
+                padding-top: 50px;
+                gap: 40px;
+                transition: var(--transition);
+            }
+
+            .nav-links.open { left: 0; }
+            .hero h1 { font-size: 2rem; }
+            .slide { padding: 40px 5%; }
+            .slider-btn { display: none; } /* Hide arrow buttons on small touch viewports */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="nav-logo">Internee<span>.pk</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#slider">Featured</a></li>
+            <li><a href="#interactive">Components</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="slide-tag">Frontend Task Completed</div>
+        <h1 style="margin-top: 10px;">Responsive Portal Engine</h1>
+        <p>A production-ready platform demonstrating vanilla state management, client-side input validations, clean animations, and structured interactive layouts.</p>
+    </header>
+
+    <section class="slider-container" id="slider">
+        <button class="slider-btn prev" id="prevSlide">&#10094;</button>
+        <div class="slider-wrapper" id="sliderWrapper">
+            <div class="slide">
+                <div class="slide-tag">Dynamic UI Loading</div>
+                <h3>Automated Content Bundling</h3>
+                <p>This panel shifts state cleanly using CSS translation variables without relying on external animation dependencies.</p>
+            </div>
+            <div class="slide">
+                <div class="slide-tag">Responsive Viewports</div>
+                <h3>Flexbox & Grid Layouts</h3>
+                <p>Responsive architecture parameters rewrite grid structural layouts automatically depending on runtime screen scale factors.</p>
+            </div>
+            <div class="slide">
+                <div class="slide-tag">Data Integrity</div>
+                <h3>Client-Side RegEx Validation</h3>
+                <p>Ensures user input matrices match semantic format rules before passing payloads to asynchronous event triggers.</p>
+            </div>
+        </div>
+        <button class="slider-btn next" id="nextSlide">&#10095;</button>
+    </section>
+
+    <section class="component-section" id="interactive">
+        <div class="section-title">
+            <h2>Interactive React-style Rendering</h2>
+            <p style="color: var(--text-muted);">Dynamic state content swaps using clean DOM injection architecture</p>
+        </div>
+        <div class="tab-headers">
+            <button class="tab-btn active" data-tab="courses">Internships</button>
+            <button class="tab-btn" data-tab="benefits">Core Features</button>
+        </div>
+        <div class="component-display-box" id="componentDisplay">
+            </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2 style="margin-bottom: 10px; text-align: center;">Secure Contact Registry</h2>
+        <p style="color: var(--text-muted); text-align: center; margin-bottom: 30px;">Inputs undergo runtime format sanitization checks</p>
+        
+        <form id="portalForm" novalidate>
+            <div class="form-group">
+                <label for="username">Full Name *</label>
+                <input type="text" id="username" required minlength="3" placeholder="Enter your full name">
+                <span class="error-txt">Name must be at least 3 characters long.</span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" required placeholder="name@example.com">
+                <span class="error-txt">Please supply a valid structured email format.</span>
+            </div>
+            <div class="form-group">
+                <label for="message">Message Query *</label>
+                <textarea id="message" rows="4" required minlength="10" placeholder="Describe your assignment status..."></textarea>
+                <span class="error-txt">Queries must contain at least 10 description characters.</span>
+            </div>
+            <button type="submit" class="submit-btn">Submit Request</button>
+        </form>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- A. RESPONSIVE NAVIGATION CONTROL ---
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                // Optional UI animation tweak for hamburger lines
+                menuToggle.classList.toggle('active');
+            });
+
+            // Close responsive menu drawer upon item clicks
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // --- B. CAROUSEL SLIDER ENGINE ---
+            const wrapper = document.getElementById('sliderWrapper');
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            let currentSlideIndex = 0;
+
+            function updateSliderPosition() {
+                wrapper.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+                updateSliderPosition();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+                updateSliderPosition();
+            });
+
+            // --- C. DYNAMIC REACT-STYLE STATE RENDERER ---
+            const componentDisplay = document.getElementById('componentDisplay');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+
+            // Virtual Data States matrix
+            const componentStateData = {
+                courses: `
+                    <div class="dynamic-grid" style="animation: fadeInUp 0.4s ease;">
+                        <div class="grid-card"><h4>Web Development</h4><p style="font-size:0.85rem; margin-top:5px; color:var(--text-muted);">Master HTML5, advanced modern CSS frameworks, layout engineering and ES6 Vanilla JavaScript engine compilation.</p></div>
+                        <div class="grid-card"><h4>React.js Frontend</h4><p style="font-size:0.85rem; margin-top:5px; color:var(--text-muted);">Isolate declarative user views via synthetic virtual DOM parameters and state lifecycle controls.</p></div>
+                        <div class="grid-card"><h4>UI/UX Architecture</h4><p style="font-size:0.85rem; margin-top:5px; color:var(--text-muted);">Construct premium layout compositions following modular wireframe spacing metrics.</p></div>
+                    </div>`,
+                benefits: `
+                    <div style="animation: fadeInUp 0.4s ease; display:flex; flex-direction:column; gap:12px;">
+                        <p><strong>✓ Responsive Layout Rules:</strong> Fluid breakpoints convert components smoothly to match target desktop or viewport screens.</p>
+                        <p><strong>✓ Dynamic State Swaps:</strong> Views re-render programmatically matching application user event triggers without refresh lags.</p>
+                        <p><strong>✓ Secure Data Validation:</strong> Form vectors block empty database updates by running semantic input sanitation loops.</p>
+                    </div>`
+            };
+
+            function renderActiveTab(tabName) {
+                componentDisplay.innerHTML = componentStateData[tabName];
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderActiveTab(btn.dataset.tab);
+                });
+            });
+
+            // Initialize default tab render view
+            renderActiveTab('courses');
+
+            // --- D. FORM CLIENT-SIDE VALIDATION ENGINE ---
+            const form = document.getElementById('portalForm');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isFormValid = true;
+
+                const inputElements = form.querySelectorAll('input, textarea');
+                
+                inputElements.forEach(input => {
+                    const group = input.closest('.form-group');
+                    let isFieldValid = true;
+
+                    if(input.type === 'email') {
+                        // Semantic regex parsing rule for validating email formatting
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        isFieldValid = emailRegex.test(input.value.trim());
+                    } else {
+                        // Match basic constraint criteria validation properties
+                        isFieldValid = input.checkValidity();
+                    }
+
+                    if (!isFieldValid) {
+                        group.classList.add('invalid');
+                        isFormValid = false;
+                    } else {
+                        group.classList.remove('invalid');
+                    }
+                });
+
+                if (isFormValid) {
+                    alert('🎉 Success! Form client-side validations passed. Request bundle loaded securely.');
+                    form.reset();
+                }
+            });
+
+            // Real-time error removal loop as user types adjustments
+            form.querySelectorAll('input, textarea').forEach(input => {
+                input.addEventListener('input', () => {
+                    const group = input.closest('.form-group');
+                    if(input.checkValidity()) {
+                        group.classList.remove('invalid');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
